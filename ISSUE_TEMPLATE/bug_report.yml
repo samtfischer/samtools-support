@@ -1,0 +1,71 @@
+name: Bug Report
+description: Report a bug or crash in DCTL Relay or a samtools script
+title: "[Bug]: "
+labels: ["needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting an issue! Before submitting, please generate a diagnostic zip:
+        - **Resolve scripts:** `Workspace → Scripts → Utility → samtools - Export Diagnostics`
+        - **DCTL Relay:** `Export Diagnostics…` from the app menu
+  - type: dropdown
+    id: product
+    attributes:
+      label: Product
+      description: Which tool are you having trouble with?
+      options:
+        - DCTL Relay
+        - Magic Mask - Track Both Ways
+        - Attach Mattes to Nodes
+        - Mask Mode
+        - Mask Mode Config
+        - samtools - Export Diagnostics
+    validations:
+      required: true
+
+  - type: input
+    id: tool_version
+    attributes:
+      label: Tool Version
+      description: Version shown in the download filename, app window, or diagnostic zip.
+      placeholder: e.g. v1.0.0
+    validations:
+      required: true
+
+  - type: input
+    id: environment
+    attributes:
+      label: macOS & DaVinci Resolve Version
+      description: Include Apple Silicon vs. Intel and Resolve Studio vs. Free.
+      placeholder: e.g. macOS 15.3 (M3 Max), DaVinci Resolve Studio 19.1.3
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What Happened & Steps to Reproduce
+      description: Describe what you expected to happen, what actually happened, and the exact steps to trigger it.
+      placeholder: |
+        1. Opened Color page with ...
+        2. Ran ...
+        3. Expected ... but saw ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Diagnostic Zip or Error Message
+      description: Drag and drop your `samtools-diagnostics-*.zip` file here (or paste the error message). No project or client media names are included in the zip.
+      placeholder: Drag and drop your diagnostic .zip here...
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Quick Checks
+      options:
+        - label: I confirmed DaVinci Resolve Studio is installed and External Scripting is set to Local (if using a Resolve script).
+        - label: I checked macOS Privacy & Security → Accessibility permissions (if using Magic Mask or Mask Mode).
+          required: true
