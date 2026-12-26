@@ -1,6 +1,6 @@
 # samtools-support
 
-Official support tracker, troubleshooting guide, and changelog for **Samtools** — unofficial workflow utilities for DaVinci Resolve by [Sam Fischer]
+Official support tracker, troubleshooting guide, and changelog for **Samtools** — unofficial workflow utilities for DaVinci Resolve by [Sam Fischer](samfischercolor.com)
 
 > **Note:** This repository is for bug reports, troubleshooting, and release notes only. Source code and downloads are not hosted here.
 
